@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feelings & Emotions! 🌈 - English Flashcards</title>
+  <!-- Google Fonts arrotondati per alta leggibilità nella scuola primaria -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & VARIABILI GLOBALI (Palette allegra, alto contrasto, LIM)
+       ========================================================================== */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f0f7ff 0%, #fef9ec 50%, #f3f0ff 100%);
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --accent-gold: #f59e0b;
+      --shadow-soft: 0 12px 30px rgba(30, 41, 59, 0.10);
+      --shadow-card: 0 18px 40px rgba(30, 41, 59, 0.14);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --font-display: 'Fredoka', 'Comic Neue', 'Rounded Mplus 1c', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', 'Fredoka', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPALE & HEADER
+       ========================================================================== */
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .top-header {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 16px 24px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fde047, #fb923c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 6px 14px rgba(251, 146, 60, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.1;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-text p {
+      margin: 3px 0 0;
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Controlli Globali (Traduzione IT + Accento Audio) */
+    .global-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Toggle Switch Grande per LIM/Tablet */
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      border: 3px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      transition: all 0.2s ease;
+      min-height: 50px;
+    }
+
+    .toggle-pill:hover {
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    .toggle-pill.active {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .switch-track {
+      width: 48px;
+      height: 26px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-pill.active .switch-track {
+      background: #10b981;
+    }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toggle-pill.active .switch-thumb {
+      transform: translateX(22px);
+    }
+
+    /* Selettore Accento EN-UK / EN-US */
+    .accent-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 3px solid #93c5fd;
+      color: #1e40af;
+      border-radius: 999px;
+      padding: 8px 16px;
+      min-height: 50px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .accent-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       NAVIGAZIONE MODALITÀ (Flashcards vs Mini-Gioco)
+       ========================================================================== */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mode-tab {
+      border: 4px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      min-height: 64px;
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 0 #cbd5e1;
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .mode-tab:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .mode-tab.active[data-mode="learn"] {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 6px 0 #1e40af;
+    }
+
+    .mode-tab.active[data-mode="game"] {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border-color: #047857;
+      color: #ffffff;
+      box-shadow: 0 6px 0 #065f46;
+    }
+
+    /* Banner Avviso Sintesi Vocale (nascosto di default, appare solo se non supportata) */
+    .speech-notice {
+      display: none;
+      background: #fef3c7;
+      border: 3px solid #f59e0b;
+      color: #92400e;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 1rem;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .speech-notice.visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       MODALITÀ 1: FLASHCARDS 3D INTERATTIVE
+       ========================================================================== */
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Barra di avanzamento e istruzione breve */
+    .learn-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+    }
+
+    .instruction-chip {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 340px;
+      min-width: 200px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .progress-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    /* Area Centrale Carta + Pulsanti Laterali */
+    .stage-wrapper {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-circle-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 28px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 #cbd5e1;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-circle-btn:hover {
+      background: #f8fafc;
+      border-color: #3b82f6;
+      color: #2563eb;
+      transform: scale(1.06);
+    }
+
+    .nav-circle-btn:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    /* Contenitore Prospettiva 3D */
+    .flashcard-scene {
+      width: 100%;
+      max-width: 680px;
+      min-height: 450px;
+      margin: 0 auto;
+      perspective: 1400px;
+    }
+
+    .flashcard-3d {
+      width: 100%;
+      min-height: 450px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .flashcard-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 450px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 6px solid var(--card-border, #facc15);
+      background: #ffffff;
+    }
+
+    /* FRONTE DELLA CARTA */
+    .card-front {
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, var(--card-bg-soft, #fef9c3) 100%);
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-front-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-number-badge {
+      background: var(--card-border, #facc15);
+      color: #0f172a;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .flip-hint-badge {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #cbd5e1;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: pulseSoft 2.4s infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .front-illustration-box {
+      width: min(290px, 68vw);
+      height: min(290px, 68vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.12));
+      transition: transform 0.3s ease;
+    }
+
+    .flashcard-3d:hover .front-illustration-box {
+      transform: scale(1.04);
+    }
+
+    .front-prompt {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 2px solid rgba(15, 23, 42, 0.08);
+    }
+
+    /* RETRO DELLA CARTA */
+    .card-back {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      cursor: default;
+      gap: 12px;
+    }
+
+    .back-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px dashed #e2e8f0;
+      padding-bottom: 12px;
+    }
+
+    .back-word-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mini-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: var(--card-bg-soft, #fef9c3);
+      border: 3px solid var(--card-border, #facc15);
+      padding: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .english-word {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #0f172a;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .phonetic-line {
+      margin: 4px 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .phonetic-syllables {
+      background: var(--card-bg-soft, #fef9c3);
+      color: #0f172a;
+      padding: 2px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--card-border, #facc15);
+    }
+
+    .flip-back-btn {
+      background: #f1f5f9;
+      border: 2.5px solid #cbd5e1;
+      color: #334155;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .flip-back-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Blocco Frase d'esempio e Domanda Stimolo */
+    .context-box {
+      background: var(--card-bg-soft, #f8fafc);
+      border-left: 6px solid var(--card-border, #3b82f6);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sentence-en {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.1vw, 1.38rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .sentence-en mark {
+      background: var(--card-border, #fde047);
+      color: #0f172a;
+      padding: 1px 7px;
+      border-radius: 8px;
+    }
+
+    .talk-time-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .talk-time-text {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .mini-speak-btn {
+      background: #ffffff;
+      border: 2px solid #7dd3fc;
+      color: #0284c7;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mini-speak-btn:hover {
+      background: #e0f2fe;
+    }
+
+    /* Blocco Traduzione Italiana (Scaffolding attivabile) */
+    .italian-scaffold {
+      display: none;
+      background: #ecfdf5;
+      border: 2.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 10px 16px;
+      color: #065f46;
+      font-size: 1rem;
+      line-height: 1.4;
+      animation: fadeIn 0.25s ease;
+    }
+
+    body.show-italian .italian-scaffold {
+      display: block;
+    }
+
+    .it-word-tag {
+      display: inline-block;
+      background: #10b981;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    /* Pulsantiera Audio sul Retro */
+    .audio-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .listen-big-btn {
+      flex: 2;
+      min-width: 210px;
+      min-height: 60px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 6px 0 #1e3a8a;
+      transition: all 0.16s ease;
+    }
+
+    .listen-big-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .listen-big-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #1e3a8a;
+    }
+
+    .listen-big-btn.speaking {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 6px 0 #92400e;
+    }
+
+    .listen-word-btn {
+      flex: 1;
+      min-width: 140px;
+      min-height: 60px;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: all 0.16s ease;
+    }
+
+    .listen-word-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .listen-word-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    /* Animazione Onde Sonore */
+    .sound-waves {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+    }
+
+    .sound-waves span {
+      display: block;
+      width: 4px;
+      height: 8px;
+      background: currentColor;
+      border-radius: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .speaking .sound-waves span {
+      animation: waveBounce 0.6s infinite ease-in-out;
+    }
+    .speaking .sound-waves span:nth-child(2) { animation-delay: 0.15s; }
+    .speaking .sound-waves span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes waveBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+
+    /* Griglia Rapida delle 8 Emozioni in Basso */
+    .quick-deck {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      border: 3px solid #e2e8f0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .deck-pill {
+      border: 3px solid transparent;
+      border-radius: 16px;
+      padding: 8px 4px;
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+
+    .deck-pill:hover {
+      transform: translateY(-3px);
+      background: #ffffff;
+    }
+
+    .deck-pill.active {
+      border-color: #0f172a;
+      background: var(--pill-bg, #fef08a);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .deck-pill-icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    .deck-pill-label {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* ==========================================================================
+       MODALITÀ 2: MINI-GIOCO "FIND THE FEELING"
+       ========================================================================== */
+    .game-header-bar {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 3px solid #a7f3d0;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .game-level-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      gap: 6px;
+    }
+
+    .level-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .level-btn.active {
+      background: #10b981;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3);
+    }
+
+    .stars-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fffbeb;
+      border: 3px solid #fcd34d;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    .game-prompt-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 4px solid #60a5fa;
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .game-prompt-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .game-clue-text {
+      margin: 0;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+      padding: 10px 22px;
+      border-radius: 16px;
+      border: 2px solid #bfdbfe;
+      max-width: 720px;
+    }
+
+    .game-clue-it {
+      display: none;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    body.show-italian .game-clue-it {
+      display: block;
+    }
+
+    .game-options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .game-option-card {
+      background: #ffffff;
+      border: 5px solid var(--opt-border, #cbd5e1);
+      border-radius: var(--radius-xl);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 var(--opt-border, #cbd5e1);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      min-height: 220px;
+      position: relative;
+    }
+
+    .game-option-card:hover:not(.disabled) {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .game-option-card:active:not(.disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 var(--opt-border, #cbd5e1);
+    }
+
+    .game-option-svg {
+      width: 125px;
+      height: 125px;
+    }
+
+    .game-option-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: var(--opt-bg, #f1f5f9);
+      padding: 4px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+    }
+
+    .game-option-card.revealed .game-option-name,
+    .game-option-card.correct .game-option-name {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .game-option-card.correct {
+      background: #ecfdf5;
+      border-color: #10b981 !important;
+      box-shadow: 0 8px 0 #059669 !important;
+      animation: bounceCelebrate 0.6s ease;
+    }
+
+    .game-option-card.gentle-wiggle {
+      animation: gentleWiggle 0.45s ease;
+      opacity: 0.82;
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-2deg); }
+      75% { transform: translateX(8px) rotate(2deg); }
+    }
+
+    @keyframes bounceCelebrate {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.08); }
+      70% { transform: scale(0.97); }
+    }
+
+    /* Banner Feedback Positivo nel Gioco */
+    .game-feedback-bar {
+      min-height: 76px;
+      border-radius: var(--radius-lg);
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.25s ease;
+    }
+
+    .game-feedback-bar.state-success {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+
+    .game-feedback-bar.state-encourage {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+
+    .feedback-message {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .next-challenge-btn {
+      display: none;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      padding: 12px 24px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #047857;
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .next-challenge-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Modale Traguardo 8 Stelle */
+    .celebration-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .celebration-modal.open {
+      display: flex;
+    }
+
+    .celebration-card {
+      background: #ffffff;
+      border: 6px solid #facc15;
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celebration-card h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin: 10px 0;
+      color: #0f172a;
+    }
+
+    .celebration-card p {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 22px;
+    }
+
+    /* Contenitore Coriandoli */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (Tablet, Smartphone & LIM)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .quick-deck {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .game-options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .stage-wrapper {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+      }
+      .flashcard-scene {
+        grid-column: 1 / -1;
+        order: 1;
+        min-height: 430px;
+      }
+      .flashcard-3d, .card-face {
+        min-height: 430px;
+        padding: 18px;
+      }
+      #prevCardBtn {
+        order: 2;
+        justify-self: start;
+        width: 100%;
+        border-radius: 18px;
+        height: 56px;
+      }
+      #nextCardBtn {
+        order: 3;
+        justify-self: end;
+        width: 100%;
+        border-radius: 18px;
+        height: 56px;
+      }
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Livello per coriandoli celebrativi -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- HEADER PRINCIPALE CON CONTROLLI GLOBALI -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🌈</div>
+        <div class="brand-text">
+          <h1>Feelings &amp; Emotions!</h1>
+          <p>English Vocabulary • Primary School (Grades 3–5)</p>
+        </div>
+      </div>
+
+      <div class="global-controls">
+        <!-- Interruttore Traduzione Italiana -->
+        <button type="button" id="toggleItBtn" class="toggle-pill" aria-pressed="false" title="Mostra o nascondi l'aiuto in italiano">
+          <span>🇮🇹 Aiuto Italiano: <strong id="toggleItLabel">OFF</strong></span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </button>
+
+        <!-- Selettore Accento Inglese -->
+        <button type="button" id="accentToggleBtn" class="accent-btn" title="Cambia accento inglese">
+          <span>🇬🇧 Accento: <strong id="accentLabel">EN-UK</strong></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- AVVISO GENTILE SE SINTESI VOCALE NON DISPONIBILE -->
+    <div id="speechNotice" class="speech-notice" role="status">
+      <span>💡</span>
+      <span>L'audio automatico non è supportato da questo browser: usa la guida alla lettura colorata su ogni carta!</span>
+    </div>
+
+    <!-- SELETTORE MODALITÀ (IMPARA vs GIOCA) -->
+    <nav class="mode-tabs" aria-label="Scegli modalità">
+      <button type="button" class="mode-tab active" data-mode="learn" id="tabLearn">
+        <span>🎴</span>
+        <span>Flashcards (Impara)</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="game" id="tabGame">
+        <span>🎯</span>
+        <span>Find the Feeling (Gioca)</span>
+      </button>
+    </nav>
+
+    <!-- ======================================================================
+         SEZIONE 1: MODALITÀ FLASHCARDS 3D INTERATTIVE
+         ====================================================================== -->
+    <main id="learnSection" class="view-section active">
+      <div class="learn-topbar">
+        <div class="instruction-chip">
+          <span>👆</span>
+          <span>Tocca la carta per girarla e ascoltare la frase!</span>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-label" id="progressText">1 / 8</span>
+        </div>
+      </div>
+
+      <!-- Palcoscenico Carta Singola Grande (Ideale per LIM e Tablet) -->
+      <div class="stage-wrapper">
+        <button type="button" class="nav-circle-btn" id="prevCardBtn" aria-label="Carta precedente" title="Precedente (Freccia Sinistra)">
+          ⬅️
+        </button>
+
+        <div class="flashcard-scene">
+          <div class="flashcard-3d" id="flashcard3d" tabindex="0" role="button" aria-label="Flashcard interattiva, tocca per girare">
+            <!-- FRONTE CARTA -->
+            <div class="card-face card-front" id="cardFront">
+              <div class="card-front-header">
+                <span class="card-number-badge" id="frontNumber">#1 • FEELING</span>
+                <span class="flip-hint-badge">Tocca per girare 🔄</span>
+              </div>
+
+              <div class="front-illustration-box" id="frontIllustration">
+                <!-- SVG Illustrazione Emozione inserita via JS -->
+              </div>
+
+              <div class="front-prompt">How do you feel? 🤔</div>
+            </div>
+
+            <!-- RETRO CARTA -->
+            <div class="card-face card-back" id="cardBack">
+              <div class="back-top-row">
+                <div class="back-word-group">
+                  <div class="mini-avatar" id="backMiniIllustration"></div>
+                  <div>
+                    <h2 class="english-word" id="backWord">HAPPY</h2>
+                    <p class="phonetic-line">
+                      <span id="backIpa">/ˈhæp.i/</span> • si legge: <span class="phonetic-syllables" id="backPhonics">HÈP-pi</span>
+                    </p>
+                  </div>
+                </div>
+
+                <button type="button" class="flip-back-btn" id="flipBackBtn" title="Torna all'immagine">
+                  🔄 Immagine
+                </button>
+              </div>
+
+              <!-- Frase d'esempio contestualizzata -->
+              <div class="context-box">
+                <p class="sentence-en" id="backSentence">
+                  I feel <mark>happy</mark> when I play with my friends at school!
+                </p>
+              </div>
+
+              <!-- Domanda stimolo per la classe -->
+              <div class="talk-time-box">
+                <p class="talk-time-text" id="backQuestion">
+                  💬 Talk time: When do you feel happy?
+                </p>
+                <button type="button" class="mini-speak-btn" id="speakQuestionBtn" title="Ascolta la domanda">
+                  🔊 Domanda
+                </button>
+              </div>
+
+              <!-- Scaffolding bilingue IT (visibile solo se toggle ON) -->
+              <div class="italian-scaffold" id="italianScaffold">
+                <div><span class="it-word-tag" id="itWord">FELICE</span> <span id="itSentence">Mi sento felice quando gioco con i miei amici a scuola!</span></div>
+                <div style="margin-top: 4px; font-weight: 700;">💬 <em id="itQuestion">Quando ti senti felice?</em></div>
+              </div>
+
+              <!-- Pulsanti Audio -->
+              <div class="audio-actions-row">
+                <button type="button" class="listen-big-btn" id="listenFullBtn">
+                  <span>🔊</span>
+                  <span>Ascolta / Listen</span>
+                  <span class="sound-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+                <button type="button" class="listen-word-btn" id="listenWordOnlyBtn">
+                  <span>🗣️</span>
+                  <span>Solo parola</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="nav-circle-btn" id="nextCardBtn" aria-label="Carta successiva" title="Successiva (Freccia Destra)">
+          ➡️
+        </button>
+      </div>
+
+      <!-- Barra Rapida con tutte le 8 Emozioni -->
+      <div class="quick-deck" id="quickDeck" aria-label="Scegli un'emozione"></div>
+    </main>
+
+    <!-- ======================================================================
+         SEZIONE 2: MINI-GIOCO "FIND THE FEELING"
+         ====================================================================== -->
+    <section id="gameSection" class="view-section" aria-label="Mini-gioco Find the Feeling">
+      <div class="game-header-bar">
+        <div class="game-level-switch" role="group" aria-label="Livello di difficoltà">
+          <button type="button" class="level-btn active" data-level="1" id="level1Btn">⭐ Livello 1: Parola</button>
+          <button type="button" class="level-btn" data-level="2" id="level2Btn">🚀 Livello 2: Frase</button>
+        </div>
+
+        <div class="stars-counter" aria-live="polite">
+          <span>⭐ Stelle:</span>
+          <span id="starScore">0</span>
+          <span>/ 8</span>
+        </div>
+      </div>
+
+      <div class="game-prompt-card">
+        <h2 class="game-prompt-title">🎧 Listen and find the feeling!</h2>
+        <p class="game-clue-text" id="gameClueText">Find: HAPPY</p>
+        <div class="game-clue-it" id="gameClueIt">Trova: FELICE</div>
+
+        <button type="button" class="listen-big-btn" id="gameReplayBtn" style="max-width: 300px; min-height: 56px;">
+          <span>🔊</span>
+          <span>Ascolta di nuovo</span>
+          <span class="sound-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+
+      <!-- Griglia 4 opzioni illustrate -->
+      <div class="game-options-grid" id="gameOptionsGrid"></div>
+
+      <!-- Barra Feedback Positivo -->
+      <div class="game-feedback-bar" id="gameFeedbackBar" aria-live="polite">
+        <p class="feedback-message" id="feedbackMessage">👆 Tocca la faccina giusta qui sopra!</p>
+        <button type="button" class="next-challenge-btn" id="nextChallengeBtn">
+          <span>Prossima sfida</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODALE TRAGUARDO 8 STELLE -->
+  <div class="celebration-modal" id="celebrationModal" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
+    <div class="celebration-card">
+      <div style="font-size: 64px; line-height: 1;">🏆🌟🎉</div>
+      <h2 id="celebTitle">You are a Feelings Champion!</h2>
+      <p>Hai raccolto 8 stelle! Conosci benissimo tutte le emozioni in inglese!</p>
+      <button type="button" class="listen-big-btn" id="playAgainBtn" style="width: 100%;">
+        <span>🔄</span>
+        <span>Gioca ancora!</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. ILLUSTRAZIONI SVG VETTORIALI ESPRESSIVE PER LE 8 EMOZIONI
+       ========================================================================== */
+    const EMOTION_SVGS = {
+      happy: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <!-- Raggi solari di sfondo -->
+          <circle cx="100" cy="100" r="88" fill="#FEF08A" />
+          <circle cx="100" cy="100" r="72" fill="#FACC15" stroke="#EAB308" stroke-width="5"/>
+          <!-- Guance rosate -->
+          <ellipse cx="62" cy="116" rx="14" ry="9" fill="#FB7185" opacity="0.65"/>
+          <ellipse cx="138" cy="116" rx="14" ry="9" fill="#FB7185" opacity="0.65"/>
+          <!-- Sopracciglia allegre -->
+          <path d="M 56 72 Q 70 60 84 72" fill="none" stroke="#713F12" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 116 72 Q 130 60 144 72" fill="none" stroke="#713F12" stroke-width="5" stroke-linecap="round"/>
+          <!-- Occhi sorridenti ad arco -->
+          <path d="M 58 92 Q 70 76 82 92" fill="none" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 118 92 Q 130 76 142 92" fill="none" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Grande sorriso aperto -->
+          <path d="M 62 114 Q 100 162 138 114 Z" fill="#991B1B" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M 76 134 Q 100 150 124 134 Q 100 124 76 134 Z" fill="#FB7185"/>
+          <!-- Stelline scintillanti -->
+          <polygon points="30,38 34,48 44,50 36,57 38,67 30,61 22,67 24,57 16,50 26,48" fill="#F59E0B"/>
+          <polygon points="170,34 173,42 181,44 175,49 177,57 170,52 163,57 165,49 159,44 167,42" fill="#F59E0B"/>
+        </svg>`,
+
+      sad: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#DBEAFE" />
+          <circle cx="100" cy="100" r="72" fill="#60A5FA" stroke="#2563EB" stroke-width="5"/>
+          <!-- Sopracciglia inclinate verso l'alto al centro -->
+          <path d="M 54 80 Q 70 70 84 65" fill="none" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 146 80 Q 130 70 116 65" fill="none" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round"/>
+          <!-- Occhi lucidi -->
+          <circle cx="70" cy="95" r="11" fill="#1E293B"/>
+          <circle cx="67" cy="91" r="4" fill="#FFFFFF"/>
+          <circle cx="130" cy="95" r="11" fill="#1E293B"/>
+          <circle cx="127" cy="91" r="4" fill="#FFFFFF"/>
+          <!-- Lacrima azzurra -->
+          <path d="M 144 104 C 144 104 156 122 144 130 C 132 122 144 104 144 104 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+          <!-- Bocca triste all'ingiù -->
+          <path d="M 68 142 Q 100 116 132 142" fill="none" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Nuvola di pioggia -->
+          <path d="M 38 46 Q 38 34 50 34 Q 56 24 68 28 Q 78 24 82 36 Q 92 38 90 48 Q 88 54 78 54 L 44 54 Q 36 54 38 46 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="3"/>
+        </svg>`,
+
+      angry: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#FEE2E2" />
+          <circle cx="100" cy="100" r="72" fill="#F87171" stroke="#DC2626" stroke-width="5"/>
+          <!-- Sopracciglia aggrottate a V -->
+          <path d="M 52 70 L 86 86" fill="none" stroke="#450A0A" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 148 70 L 114 86" fill="none" stroke="#450A0A" stroke-width="7" stroke-linecap="round"/>
+          <!-- Occhi intensi -->
+          <circle cx="70" cy="98" r="10" fill="#1E293B"/>
+          <circle cx="68" cy="95" r="3" fill="#FFFFFF"/>
+          <circle cx="130" cy="98" r="10" fill="#1E293B"/>
+          <circle cx="128" cy="95" r="3" fill="#FFFFFF"/>
+          <!-- Bocca corrucciata / denti stretti -->
+          <rect x="66" y="124" width="68" height="22" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
+          <line x1="68" y1="135" x2="132" y2="135" stroke="#1E293B" stroke-width="3.5"/>
+          <line x1="88" y1="125" x2="88" y2="145" stroke="#1E293B" stroke-width="3"/>
+          <line x1="112" y1="125" x2="112" y2="145" stroke="#1E293B" stroke-width="3"/>
+          <!-- Nuvolette di vapore fumetto -->
+          <circle cx="164" cy="44" r="10" fill="#FCA5A5" stroke="#DC2626" stroke-width="3"/>
+          <circle cx="176" cy="34" r="7" fill="#FCA5A5" stroke="#DC2626" stroke-width="3"/>
+        </svg>`,
+
+      scared: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#F3E8FF" />
+          <circle cx="100" cy="100" r="72" fill="#C084FC" stroke="#7E22CE" stroke-width="5"/>
+          <!-- Sopracciglia alte e tremolanti -->
+          <path d="M 52 68 Q 68 54 84 66" fill="none" stroke="#3B0764" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 116 66 Q 132 54 148 68" fill="none" stroke="#3B0764" stroke-width="5" stroke-linecap="round"/>
+          <!-- Occhi spalancati -->
+          <circle cx="70" cy="92" r="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+          <circle cx="70" cy="92" r="7" fill="#1E293B"/>
+          <circle cx="130" cy="92" r="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+          <circle cx="130" cy="92" r="7" fill="#1E293B"/>
+          <!-- Goccia di sudore freddo -->
+          <path d="M 154 74 C 154 74 164 90 154 96 C 144 90 154 74 154 74 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+          <!-- Bocca ondulata spaventata -->
+          <path d="M 68 136 Q 80 124 90 136 Q 100 148 110 136 Q 120 124 132 136" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          <!-- Linee di brivido laterali -->
+          <path d="M 22 86 Q 16 100 22 114" fill="none" stroke="#7E22CE" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 178 86 Q 184 100 178 114" fill="none" stroke="#7E22CE" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+
+      surprised: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#FFEDD5" />
+          <circle cx="100" cy="100" r="72" fill="#FB923C" stroke="#EA580C" stroke-width="5"/>
+          <!-- Sopracciglia altissime ad arco -->
+          <path d="M 54 60 Q 70 42 86 60" fill="none" stroke="#431407" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M 114 60 Q 130 42 146 60" fill="none" stroke="#431407" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Occhi grandi e luminosi -->
+          <circle cx="70" cy="88" r="15" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+          <circle cx="70" cy="88" r="8" fill="#1E293B"/>
+          <circle cx="67" cy="85" r="3" fill="#FFFFFF"/>
+          <circle cx="130" cy="88" r="15" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+          <circle cx="130" cy="88" r="8" fill="#1E293B"/>
+          <circle cx="127" cy="85" r="3" fill="#FFFFFF"/>
+          <!-- Bocca a "O" stupita -->
+          <ellipse cx="100" cy="134" rx="18" ry="22" fill="#991B1B" stroke="#1E293B" stroke-width="5"/>
+          <!-- Segni "!" di sorpresa -->
+          <path d="M 168 34 L 164 52" stroke="#EA580C" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="162" cy="62" r="3.5" fill="#EA580C"/>
+        </svg>`,
+
+      tired: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#E0E7FF" />
+          <circle cx="100" cy="100" r="72" fill="#A5B4FC" stroke="#4F46E5" stroke-width="5"/>
+          <!-- Sopracciglia rilassate -->
+          <path d="M 54 78 Q 70 74 84 78" fill="none" stroke="#312E81" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 116 78 Q 130 74 146 78" fill="none" stroke="#312E81" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Occhi socchiusi assonnati -->
+          <path d="M 54 96 Q 70 108 86 96" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 114 96 Q 130 108 146 96" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          <!-- Bocca sbadiglio / assonnata -->
+          <ellipse cx="100" cy="134" rx="14" ry="12" fill="#4338CA" stroke="#1E293B" stroke-width="4.5"/>
+          <!-- Letterine Zzz -->
+          <text x="144" y="54" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#4338CA">Z</text>
+          <text x="162" y="38" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#6366F1">z</text>
+          <text x="174" y="26" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#818CF8">z</text>
+        </svg>`,
+
+      excited: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#D1FAE5" />
+          <circle cx="100" cy="100" r="72" fill="#34D399" stroke="#059669" stroke-width="5"/>
+          <!-- Guance rosate -->
+          <ellipse cx="58" cy="116" rx="14" ry="8" fill="#FB7185" opacity="0.75"/>
+          <ellipse cx="142" cy="116" rx="14" ry="8" fill="#FB7185" opacity="0.75"/>
+          <!-- Occhi a stella entusiasti -->
+          <polygon points="70,74 75,85 87,86 78,94 81,106 70,99 59,106 62,94 53,86 65,85" fill="#FACC15" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="130,74 135,85 147,86 138,94 141,106 130,99 119,106 122,94 113,86 125,85" fill="#FACC15" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Sorriso super entusiasta -->
+          <path d="M 60 116 Q 100 166 140 116 Z" fill="#991B1B" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M 74 136 Q 100 154 126 136 Q 100 126 74 136 Z" fill="#FB7185"/>
+          <!-- Coriandoli festosi -->
+          <circle cx="34" cy="42" r="6" fill="#F43F5E"/>
+          <rect x="160" y="34" width="12" height="12" rx="3" transform="rotate(25 166 40)" fill="#FACC15"/>
+          <circle cx="172" cy="66" r="5" fill="#3B82F6"/>
+        </svg>`,
+
+      shy: `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#FCE7F3" />
+          <circle cx="100" cy="100" r="72" fill="#F9A8D4" stroke="#DB2777" stroke-width="5"/>
+          <!-- Grandi guance arrossite con righe di timidezza -->
+          <ellipse cx="62" cy="112" rx="18" ry="11" fill="#F43F5E" opacity="0.65"/>
+          <ellipse cx="138" cy="112" rx="18" ry="11" fill="#F43F5E" opacity="0.65"/>
+          <line x1="54" y1="108" x2="60" y2="116" stroke="#BE123C" stroke-width="3" stroke-linecap="round"/>
+          <line x1="64" y1="108" x2="70" y2="116" stroke="#BE123C" stroke-width="3" stroke-linecap="round"/>
+          <line x1="130" y1="108" x2="136" y2="116" stroke="#BE123C" stroke-width="3" stroke-linecap="round"/>
+          <line x1="140" y1="108" x2="146" y2="116" stroke="#BE123C" stroke-width="3" stroke-linecap="round"/>
+          <!-- Sopracciglia dolci -->
+          <path d="M 56 76 Q 70 70 82 76" fill="none" stroke="#831843" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 118 76 Q 130 70 144 76" fill="none" stroke="#831843" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Occhi che guardano leggermente di lato -->
+          <circle cx="70" cy="92" r="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle cx="74" cy="93" r="6" fill="#1E293B"/>
+          <circle cx="130" cy="92" r="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle cx="134" cy="93" r="6" fill="#1E293B"/>
+          <!-- Piccolo sorriso timido -->
+          <path d="M 86 128 Q 100 138 114 128" fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Cuoricino tenero -->
+          <path d="M 158 46 C 158 38 148 38 148 46 C 148 38 138 38 138 46 C 138 56 148 62 148 62 C 148 62 158 56 158 46 Z" fill="#F43F5E"/>
+        </svg>`
+    };
+
+    /* ==========================================================================
+       2. DATABASE DIDATTICO (Target: Classi 3ª, 4ª, 5ª Scuola Primaria)
+       ========================================================================== */
+    const FEELINGS_DATA = [
+      {
+        id: 'happy',
+        word: 'Happy',
+        ipa: '/ˈhæp.i/',
+        phonics: 'HÈP-pi',
+        colorBorder: '#EAB308',
+        colorSoft: '#FEF9C3',
+        sentenceEn: 'I feel <mark>happy</mark> when I play with my friends at school!',
+        sentenceSpeech: 'I feel happy when I play with my friends at school!',
+        questionEn: 'When do you feel happy?',
+        itWord: 'Felice',
+        itSentence: 'Mi sento felice quando gioco con i miei amici a scuola!',
+        itQuestion: 'Quando ti senti felice?'
+      },
+      {
+        id: 'sad',
+        word: 'Sad',
+        ipa: '/sæd/',
+        phonics: 'SÈD',
+        colorBorder: '#2563EB',
+        colorSoft: '#DBEAFE',
+        sentenceEn: 'I feel <mark>sad</mark> because it is raining and we cannot go to the park.',
+        sentenceSpeech: 'I feel sad because it is raining and we cannot go to the park.',
+        questionEn: 'What helps you when you feel sad?',
+        itWord: 'Triste',
+        itSentence: 'Mi sento triste perché piove e non possiamo andare al parco.',
+        itQuestion: 'Cosa ti aiuta quando ti senti triste?'
+      },
+      {
+        id: 'angry',
+        word: 'Angry',
+        ipa: '/ˈæŋ.ɡri/',
+        phonics: 'ÈN-gri',
+        colorBorder: '#DC2626',
+        colorSoft: '#FEE2E2',
+        sentenceEn: 'I feel <mark>angry</mark> when someone breaks my favourite pencil.',
+        sentenceSpeech: 'I feel angry when someone breaks my favourite pencil.',
+        questionEn: 'Do you take a deep breath when you feel angry?',
+        itWord: 'Arrabbiato / a',
+        itSentence: 'Mi sento arrabbiato quando qualcuno rompe la mia matita preferita.',
+        itQuestion: 'Fai un bel respiro profondo quando ti senti arrabbiato?'
+      },
+      {
+        id: 'scared',
+        word: 'Scared',
+        ipa: '/skeəd/',
+        phonics: 'SKÈRD',
+        colorBorder: '#7E22CE',
+        colorSoft: '#F3E8FF',
+        sentenceEn: 'I feel <mark>scared</mark> when I hear loud thunder at night.',
+        sentenceSpeech: 'I feel scared when I hear loud thunder at night.',
+        questionEn: 'Are you scared of spiders or the dark?',
+        itWord: 'Spaventato / a',
+        itSentence: 'Mi sento spaventato quando sento un tuono forte di notte.',
+        itQuestion: 'Hai paura dei ragni o del buio?'
+      },
+      {
+        id: 'surprised',
+        word: 'Surprised',
+        ipa: '/səˈpraɪzd/',
+        phonics: 'ser-PRÀIZD',
+        colorBorder: '#EA580C',
+        colorSoft: '#FFEDD5',
+        sentenceEn: 'I feel <mark>surprised</mark> when my classmates throw a birthday party for me!',
+        sentenceSpeech: 'I feel surprised when my classmates throw a birthday party for me!',
+        questionEn: 'When were you very surprised?',
+        itWord: 'Sorpreso / a',
+        itSentence: 'Mi sento sorpreso quando i miei compagni organizzano una festa di compleanno per me!',
+        itQuestion: 'Quando sei rimasto molto sorpreso?'
+      },
+      {
+        id: 'tired',
+        word: 'Tired',
+        ipa: '/ˈtaɪəd/',
+        phonics: 'TÀI-erd',
+        colorBorder: '#4F46E5',
+        colorSoft: '#E0E7FF',
+        sentenceEn: 'I feel <mark>tired</mark> because I had P.E. and football practice today.',
+        sentenceSpeech: 'I feel tired because I had P.E. and football practice today.',
+        questionEn: 'Do you feel tired in the evening?',
+        itWord: 'Stanco / a',
+        itSentence: 'Mi sento stanco perché oggi ho fatto educazione fisica e allenamento di calcio.',
+        itQuestion: 'Ti senti stanco la sera?'
+      },
+      {
+        id: 'excited',
+        word: 'Excited',
+        ipa: '/ɪkˈsaɪ.tɪd/',
+        phonics: 'ik-SÀI-tid',
+        colorBorder: '#059669',
+        colorSoft: '#D1FAE5',
+        sentenceEn: 'I feel <mark>excited</mark> because tomorrow we go on a school trip!',
+        sentenceSpeech: 'I feel excited because tomorrow we go on a school trip!',
+        questionEn: 'What makes you feel super excited?',
+        itWord: 'Entusiasta / Emozionato',
+        itSentence: 'Sono super entusiasta perché domani andiamo in gita scolastica!',
+        itQuestion: 'Che cosa ti rende super entusiasta?'
+      },
+      {
+        id: 'shy',
+        word: 'Shy',
+        ipa: '/ʃaɪ/',
+        phonics: 'SCÌAI',
+        colorBorder: '#DB2777',
+        colorSoft: '#FCE7F3',
+        sentenceEn: 'I feel <mark>shy</mark> when I speak in front of a new class.',
+        sentenceSpeech: 'I feel shy when I speak in front of a new class.',
+        questionEn: 'Do you feel shy when you meet new people?',
+        itWord: 'Timido / a',
+        itSentence: 'Mi sento timido quando parlo davanti a una nuova classe.',
+        itQuestion: 'Ti senti timido quando incontri persone nuove?'
+      }
+    ];
+
+    /* ==========================================================================
+       3. STATO DELL'APPLICAZIONE
+       ========================================================================== */
+    const state = {
+      mode: 'learn',         // 'learn' | 'game'
+      currentIndex: 0,       // 0..7
+      isFlipped: false,
+      showItalian: false,
+      accent: 'en-GB',       // 'en-GB' | 'en-US'
+      speechAvailable: 'speechSynthesis' in window,
+      gameLevel: 1,          // 1 (Parola) | 2 (Frase nel contesto)
+      stars: 0,
+      currentTarget: null,
+      roundSolved: false
+    };
+
+    /* ==========================================================================
+       4. EFFETTI SONORI GENTILI CON WEB AUDIO API (Senza file audio esterni)
+       ========================================================================== */
+    let audioCtx = null;
+
+    function playGentleChime(type = 'success') {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const notes = type === 'success'
+          ? [523.25, 659.25, 783.99, 1046.50] // Do-Mi-Sol-Do allegro
+          : [392.00, 440.00];                  // Sol-La gentile e morbido
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.09 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.38);
+        });
+      } catch (e) {
+        // Ignora silenziosamente se l'audio non è permesso
+      }
+    }
+
+    /* ==========================================================================
+       5. SINTESI VOCALE INGLESE (Web Speech API con gestione fallback)
+       ========================================================================== */
+    let availableVoices = [];
+
+    function loadVoices() {
+      if (!state.speechAvailable) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    if (state.speechAvailable) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    } else {
+      document.getElementById('speechNotice').classList.add('visible');
+    }
+
+    function setSpeakingVisual(isSpeaking, activeBtn = null) {
+      document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+      if (isSpeaking && activeBtn) {
+        activeBtn.classList.add('speaking');
+      }
+    }
+
+    function speakEnglish(segments, triggerBtn = null) {
+      if (!state.speechAvailable) {
+        document.getElementById('speechNotice').classList.add('visible');
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const texts = Array.isArray(segments) ? segments : [segments];
+        const preferredLang = state.accent;
+        const matchingVoice = availableVoices.find(v => v.lang === preferredLang)
+          || availableVoices.find(v => v.lang.startsWith('en'));
+
+        let index = 0;
+        setSpeakingVisual(true, triggerBtn);
+
+        function speakNext() {
+          if (index >= texts.length) {
+            setSpeakingVisual(false);
+            return;
+          }
+          const utterance = new SpeechSynthesisUtterance(texts[index]);
+          utterance.lang = preferredLang;
+          if (matchingVoice) utterance.voice = matchingVoice;
+          // Velocità leggermente più chiara per bambini della primaria
+          utterance.rate = 0.88;
+          utterance.pitch = 1.05;
+
+          utterance.onend = () => {
+            index++;
+            if (index < texts.length) {
+              setTimeout(speakNext, 320);
+            } else {
+              setSpeakingVisual(false);
+            }
+          };
+
+          utterance.onerror = () => {
+            setSpeakingVisual(false);
+          };
+
+          window.speechSynthesis.speak(utterance);
+        }
+
+        speakNext();
+      } catch (err) {
+        setSpeakingVisual(false);
+      }
+    }
+
+    /* ==========================================================================
+       6. RENDERING FLASHCARD & GRIGLIA RAPIDA
+       ========================================================================== */
+    const flashcard3d = document.getElementById('flashcard3d');
+    const cardFront = document.getElementById('cardFront');
+    const cardBack = document.getElementById('cardBack');
+
+    function renderQuickDeck() {
+      const deckContainer = document.getElementById('quickDeck');
+      deckContainer.innerHTML = '';
+
+      FEELINGS_DATA.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'deck-pill' + (idx === state.currentIndex ? ' active' : '');
+        btn.style.setProperty('--pill-bg', item.colorSoft);
+        btn.setAttribute('aria-label', `Vai a ${item.word}`);
+        btn.innerHTML = `
+          <div class="deck-pill-icon">${EMOTION_SVGS[item.id]}</div>
+          <span class="deck-pill-label">${item.word}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          state.isFlipped = false;
+          renderFlashcard();
+        });
+        deckContainer.appendChild(btn);
+      });
+    }
+
+    function renderFlashcard() {
+      const item = FEELINGS_DATA[state.currentIndex];
+
+      // Aggiorna rotazione 3D
+      flashcard3d.classList.toggle('is-flipped', state.isFlipped);
+
+      // Applica codifica cromatica coerente
+      [cardFront, cardBack].forEach(face => {
+        face.style.setProperty('--card-border', item.colorBorder);
+        face.style.setProperty('--card-bg-soft', item.colorSoft);
+      });
+
+      // Popola Fronte
+      document.getElementById('frontNumber').textContent = `#${state.currentIndex + 1} • FEELING`;
+      document.getElementById('frontIllustration').innerHTML = EMOTION_SVGS[item.id];
+
+      // Popola Retro
+      document.getElementById('backMiniIllustration').innerHTML = EMOTION_SVGS[item.id];
+      document.getElementById('backWord').textContent = item.word.toUpperCase();
+      document.getElementById('backIpa').textContent = item.ipa;
+      document.getElementById('backPhonics').textContent = item.phonics;
+      document.getElementById('backSentence').innerHTML = item.sentenceEn;
+      document.getElementById('backQuestion').textContent = `💬 Talk time: ${item.questionEn}`;
+
+      // Popola Traduzione Italiana (Scaffolding)
+      document.getElementById('itWord').textContent = item.itWord;
+      document.getElementById('itSentence').textContent = item.itSentence;
+      document.getElementById('itQuestion').textContent = item.itQuestion;
+
+      // Barra avanzamento
+      const pct = ((state.currentIndex + 1) / FEELINGS_DATA.length) * 100;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${state.currentIndex + 1} / ${FEELINGS_DATA.length}`;
+
+      // Aggiorna pillole attive
+      document.querySelectorAll('.deck-pill').forEach((pill, i) => {
+        pill.classList.toggle('active', i === state.currentIndex);
+      });
+    }
+
+    function flipCard(forceState = null) {
+      state.isFlipped = forceState !== null ? forceState : !state.isFlipped;
+      flashcard3d.classList.toggle('is-flipped', state.isFlipped);
+
+      // Quando si gira sul retro, legge automaticamente la parola per rinforzo uditivo
+      if (state.isFlipped) {
+        const item = FEELINGS_DATA[state.currentIndex];
+        speakEnglish(item.word, document.getElementById('listenWordOnlyBtn'));
+      }
+    }
+
+    function goNextCard() {
+      state.currentIndex = (state.currentIndex + 1) % FEELINGS_DATA.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    }
+
+    function goPrevCard() {
+      state.currentIndex = (state.currentIndex - 1 + FEELINGS_DATA.length) % FEELINGS_DATA.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    }
+
+    /* ==========================================================================
+       7. LOGICA MINI-GIOCO "FIND THE FEELING" (Feedback positivo, zero punizioni)
+       ========================================================================== */
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      const colors = ['#FACC15', '#3B82F6', '#10B981', '#F43F5E', '#A855F7', '#FB923C'];
+
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement('div');
+        const size = Math.floor(Math.random() * 10) + 8;
+        piece.style.position = 'absolute';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.top = '-20px';
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.borderRadius = i % 2 === 0 ? '50%' : '3px';
+        piece.style.opacity = '0.95';
+        piece.style.transition = `transform ${1.4 + Math.random()}s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 1.8s ease`;
+
+        layer.appendChild(piece);
+
+        requestAnimationFrame(() => {
+          const driftX = (Math.random() - 0.5) * 260;
+          const fallY = window.innerHeight + 60;
+          const rot = Math.random() * 720;
+          piece.style.transform = `translate(${driftX}px, ${fallY}px) rotate(${rot}deg)`;
+          piece.style.opacity = '0';
+        });
+
+        setTimeout(() => piece.remove(), 2200);
+      }
+    }
+
+    function speakGamePrompt() {
+      if (!state.currentTarget) return;
+      const btn = document.getElementById('gameReplayBtn');
+      if (state.gameLevel === 1) {
+        speakEnglish([`Find: ${state.currentTarget.word}`], btn);
+      } else {
+        speakEnglish([state.currentTarget.sentenceSpeech], btn);
+      }
+    }
+
+    function startNewGameRound() {
+      state.roundSolved = false;
+      const feedbackBar = document.getElementById('gameFeedbackBar');
+      feedbackBar.className = 'game-feedback-bar';
+      document.getElementById('feedbackMessage').textContent = '👆 Ascolta bene e tocca la faccina giusta!';
+      document.getElementById('nextChallengeBtn').classList.remove('visible');
+
+      // Scegli target casuale diverso dal precedente se possibile
+      const candidates = FEELINGS_DATA.filter(f => !state.currentTarget || f.id !== state.currentTarget.id);
+      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      state.currentTarget = target;
+
+      // Scegli 3 distrattori casuali
+      const distractors = FEELINGS_DATA
+        .filter(f => f.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      // Aggiorna testo indizio
+      const clueEl = document.getElementById('gameClueText');
+      const clueItEl = document.getElementById('gameClueIt');
+
+      if (state.gameLevel === 1) {
+        clueEl.textContent = `Find: "${target.word.toUpperCase()}"`;
+        clueItEl.textContent = `Trova l'emozione: ${target.itWord.toUpperCase()}`;
+      } else {
+        // Sostituisce la parola target con un indizio visivo nella frase scritta
+        const maskedSentence = target.sentenceSpeech.replace(
+          new RegExp(`\\b${target.word}\\b`, 'i'),
+          '______'
+        );
+        clueEl.textContent = `🎧 "${maskedSentence}"`;
+        clueItEl.textContent = `Suggerimento: "${target.itSentence}"`;
+      }
+
+      // Renderizza le 4 carte opzione
+      const grid = document.getElementById('gameOptionsGrid');
+      grid.innerHTML = '';
+
+      options.forEach(opt => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'game-option-card';
+        card.style.setProperty('--opt-border', opt.colorBorder);
+        card.style.setProperty('--opt-bg', opt.colorSoft);
+        card.setAttribute('aria-label', `Scegli ${opt.word}`);
+
+        card.innerHTML = `
+          <div class="game-option-svg">${EMOTION_SVGS[opt.id]}</div>
+          <span class="game-option-name">${opt.word}</span>
+        `;
+
+        card.addEventListener('click', () => handleGameChoice(opt, card));
+        grid.appendChild(card);
+      });
+
+      // Pronuncia automaticamente la richiesta
+      setTimeout(speakGamePrompt, 250);
+    }
+
+    function handleGameChoice(chosen, cardEl) {
+      if (state.roundSolved) return;
+
+      const feedbackBar = document.getElementById('gameFeedbackBar');
+      const feedbackMsg = document.getElementById('feedbackMessage');
+
+      if (chosen.id === state.currentTarget.id) {
+        // RISPOSTA ESATTA! Celebrazione positiva
+        state.roundSolved = true;
+        cardEl.classList.add('correct');
+        playGentleChime('success');
+        launchConfetti();
+
+        // Rivela anche i nomi delle altre carte per rinforzo lessicale
+        document.querySelectorAll('.game-option-card').forEach(c => {
+          c.classList.add('revealed', 'disabled');
+        });
+
+        state.stars = Math.min(8, state.stars + 1);
+        document.getElementById('starScore').textContent = state.stars;
+
+        feedbackBar.className = 'game-feedback-bar state-success';
+        feedbackMsg.textContent = `🌟 Great job! You found ${chosen.word.toUpperCase()}!`;
+        speakEnglish([`Great job! ${chosen.word}!`]);
+
+        if (state.stars >= 8) {
+          setTimeout(() => {
+            document.getElementById('celebrationModal').classList.add('open');
+          }, 900);
+        } else {
+          document.getElementById('nextChallengeBtn').classList.add('visible');
+        }
+      } else {
+        // TENTATIVO DIVERSO: Zero errori punitivi! Wiggle gentile + aiuto costruttivo
+        playGentleChime('encourage');
+        cardEl.classList.remove('gentle-wiggle');
+        void cardEl.offsetWidth; // riavvia animazione
+        cardEl.classList.add('gentle-wiggle', 'revealed');
+
+        feedbackBar.className = 'game-feedback-bar state-encourage';
+        feedbackMsg.textContent = `💛 Quasi! Questa faccina è "${chosen.word}" (${chosen.itWord}). Ascolta di nuovo e riprova!`;
+        speakEnglish([`That is ${chosen.word}. Try again!`]);
+      }
+    }
+
+    /* ==========================================================================
+       8. EVENT LISTENERS & ACCESSIBILITÀ (Touch, Click, Tastiera LIM)
+       ========================================================================== */
+    // Girare la carta cliccando sul fronte o sul contenitore (escludendo i pulsanti interni)
+    flashcard3d.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      flipCard();
+    });
+
+    flashcard3d.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    document.getElementById('flipBackBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      flipCard(false);
+    });
+
+    // Pulsanti Audio sul Retro
+    document.getElementById('listenFullBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const item = FEELINGS_DATA[state.currentIndex];
+      speakEnglish([item.word, item.sentenceSpeech], e.currentTarget);
+    });
+
+    document.getElementById('listenWordOnlyBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const item = FEELINGS_DATA[state.currentIndex];
+      speakEnglish(item.word, e.currentTarget);
+    });
+
+    document.getElementById('speakQuestionBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const item = FEELINGS_DATA[state.currentIndex];
+      speakEnglish(item.questionEn, e.currentTarget);
+    });
+
+    // Navigazione Precedente / Successiva
+    document.getElementById('prevCardBtn').addEventListener('click', goPrevCard);
+    document.getElementById('nextCardBtn').addEventListener('click', goNextCard);
+
+    // Navigazione da Tastiera (comoda su PC / LIM con tastiera)
+    document.addEventListener('keydown', (e) => {
+      if (state.mode !== 'learn') return;
+      if (e.key === 'ArrowRight') goNextCard();
+      if (e.key === 'ArrowLeft') goPrevCard();
+    });
+
+    // Interruttore Traduzione Italiana (Scaffolding bilingue)
+    document.getElementById('toggleItBtn').addEventListener('click', (e) => {
+      state.showItalian = !state.showItalian;
+      document.body.classList.toggle('show-italian', state.showItalian);
+      const btn = e.currentTarget;
+      btn.classList.toggle('active', state.showItalian);
+      btn.setAttribute('aria-pressed', String(state.showItalian));
+      document.getElementById('toggleItLabel').textContent = state.showItalian ? 'ON' : 'OFF';
+    });
+
+    // Selettore Accento EN-UK / EN-US
+    document.getElementById('accentToggleBtn').addEventListener('click', () => {
+      state.accent = state.accent === 'en-GB' ? 'en-US' : 'en-GB';
+      const flag = state.accent === 'en-GB' ? '🇬🇧' : '🇺🇸';
+      document.getElementById('accentToggleBtn').innerHTML = `<span>${flag} Accento: <strong id="accentLabel">${state.accent}</strong></span>`;
+    });
+
+    // Cambio Modalità (Impara vs Gioca)
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const chosenMode = tab.dataset.mode;
+        if (chosenMode === state.mode) return;
+        state.mode = chosenMode;
+
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === chosenMode));
+        document.getElementById('learnSection').classList.toggle('active', chosenMode === 'learn');
+        document.getElementById('gameSection').classList.toggle('active', chosenMode === 'game');
+
+        if (chosenMode === 'game') {
+          startNewGameRound();
+        } else if (state.speechAvailable) {
+          window.speechSynthesis.cancel();
+        }
+      });
+    });
+
+    // Controlli Mini-Gioco
+    document.querySelectorAll('.level-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.gameLevel = Number(btn.dataset.level);
+        document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', b === btn));
+        startNewGameRound();
+      });
+    });
+
+    document.getElementById('gameReplayBtn').addEventListener('click', speakGamePrompt);
+    document.getElementById('nextChallengeBtn').addEventListener('click', startNewGameRound);
+
+    document.getElementById('playAgainBtn').addEventListener('click', () => {
+      state.stars = 0;
+      document.getElementById('starScore').textContent = '0';
+      document.getElementById('celebrationModal').classList.remove('open');
+      startNewGameRound();
+    });
+
+    // Inizializzazione al caricamento
+    renderQuickDeck();
+    renderFlashcard();
+  </script>
+</body>
+</html>
